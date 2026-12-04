@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import type { AppView, Language } from './types/index.ts';
 import { Header } from './components/Header.tsx';
 import { Footer } from './components/Footer.tsx';
+import { UpdateBanner } from './components/UpdateBanner.tsx';
 import { BentoGrid } from './components/BentoGrid.tsx';
 import { ImageConverterView } from './components/ImageConverterView.tsx';
 import { AudioLabView } from './components/AudioLabView.tsx';
@@ -32,6 +33,7 @@ export function App() {
     document.documentElement.lang = lang;
 
     try {
+      void StatusBar.setOverlaysWebView({ overlay: false });
       void StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light });
       void StatusBar.setBackgroundColor({ color: isDark ? '#0F172A' : '#FFFFFF' });
     } catch {
@@ -73,7 +75,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-dvh w-full max-w-full overflow-x-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
       <Header
         currentView={currentView}
         onNavigate={setCurrentView}
@@ -83,7 +85,9 @@ export function App() {
         onToggleTheme={handleToggleTheme}
       />
 
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 py-4 sm:py-6">
+      <UpdateBanner lang={lang} />
+
+      <main className="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-4 py-3 sm:py-6 min-w-0">
         {currentView === 'hub' && <BentoGrid onSelectApp={setCurrentView} lang={lang} />}
         {currentView === 'image-tools' && <ImageConverterView lang={lang} />}
         {currentView === 'audiolab' && <AudioLabView lang={lang} />}
